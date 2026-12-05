@@ -1,0 +1,40 @@
+# Dependabot version updates. Security updates are enabled separately in repo settings.
+# Globs ("/**") scan every folder, so new services (pipeline, api, frontend) are
+# picked up without editing this file. Ecosystems with no manifests yet are skipped.
+version: 2
+
+updates:
+  - package-ecosystem: "pip"          # requirements*.txt / pyproject.toml (PySpark, FastAPI, LightGBM, Prefect, dbt)
+    directories: ["/**"]
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      python-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "npm"          # React / MapLibre / Plotly front end
+    directories: ["/**"]
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "docker"       # Dockerfiles for the API and jobs
+    directories: ["/**"]
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
+  - package-ecosystem: "github-actions"  # CI/CD workflows
+    directories: ["/"]
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      actions:
+        patterns: ["*"]
