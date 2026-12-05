@@ -1,0 +1,15 @@
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets (should never be in the repo; credentials live in ~/.snowflake, ~/.dbt, ~/.aws, ~/.prefect)
+.env
+*.p8
+*.pem

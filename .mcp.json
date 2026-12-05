@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "prefect": {
+      "command": "uvx",
+      "args": ["--from", "prefect-mcp", "prefect-mcp-server"]
+    },
+    "snowflake": {
+      "command": "uvx",
+      "args": [
+        "snowflake-labs-mcp",
+        "--service-config-file", "snowflake/mcp_tools_config.yaml",
+        "--connection-name", "urbanpulse"
+      ]
+    },
+    "dbt": {
+      "command": "uvx",
+      "args": ["dbt-mcp"],
+      "env": {
+        "DBT_PROJECT_DIR": "/home/global-rex/Desktop/UrbanPulse/dbt",
+        "DBT_PATH": "/home/global-rex/.local/bin/dbt"
+      }
+    }
+  }
+}

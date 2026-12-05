@@ -1,0 +1,38 @@
+# Snowflake MCP server (snowflake-labs-mcp) tool configuration for UrbanPulse.
+# Connection details come from ~/.snowflake/connections.toml ("urbanpulse"), not this file.
+
+# Cortex services: add entries once they exist (phase 8).
+agent_services: []
+search_services: []
+analyst_services: []
+# analyst_services:
+#   - service_name: urbanpulse_analyst
+#     semantic_model: URBANPULSE.SEMANTIC.<SEMANTIC_VIEW>
+#     description: >
+#       Governed taxi pickup, duration and forecast metrics by zone and hour.
+
+other_services:
+  object_manager: True    # create/describe/alter Snowflake objects
+  query_manager: True     # run SQL, subject to the permissions below
+  semantic_manager: True  # discover and query semantic views
+
+# Destructive statements are blocked; run those yourself in Snowsight or via dbt.
+sql_statement_permissions:
+  - Alter: True
+  - Command: True
+  - Comment: True
+  - Commit: True
+  - Copy: True
+  - Create: True
+  - Delete: False
+  - Describe: True
+  - Drop: False
+  - Insert: True
+  - Merge: True
+  - Rollback: True
+  - Select: True
+  - Transaction: True
+  - TruncateTable: False
+  - Unknown: False
+  - Update: True
+  - Use: True
